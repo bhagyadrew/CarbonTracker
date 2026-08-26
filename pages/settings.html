@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Settings - Carbon Footprint Tracker</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">🌱</div>
+        <div class="sidebar-logo-text">CARBON<br>FOOTPRINT<br>TRACKER</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="sidebar-link">🏠 Dashboard</a>
+        <a href="add-data.html" class="sidebar-link">➕ Add Data</a>
+        <a href="my-footprint.html" class="sidebar-link">👣 My Footprint</a>
+        <a href="history.html" class="sidebar-link">📊 History</a>
+        <a href="tips.html" class="sidebar-link">🌿 Tips & Actions</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="settings.html" class="sidebar-link active">⚙️ Settings</a>
+      </nav>
+    </div>
+    <div class="sidebar-footer-card">
+      Small steps today,<br>better world tomorrow. 💚
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="topbar">
+      <div>
+        <h1>Settings</h1>
+        <p>Customize your experience.</p>
+      </div>
+      <div class="topbar-icons">
+        <div class="icon-btn">🔔</div>
+        <div class="icon-btn profile">👤</div>
+      </div>
+    </div>
+
+    <div class="card-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title">PREFERENCES</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <div style="font-weight:600;">Units</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">Choose your preferred units</div>
+          </div>
+          <select style="padding:6px 10px; border-radius:6px; border:1px solid var(--color-border);">
+            <option>kg CO₂e</option>
+            <option>lb CO₂e</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <div style="font-weight:600;">Theme</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">Choose your preferred theme</div>
+          </div>
+          <select style="padding:6px 10px; border-radius:6px; border:1px solid var(--color-border);">
+            <option>Light</option>
+            <option>Dark</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <div style="font-weight:600;">Notifications</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">Receive updates and reminders</div>
+          </div>
+          <input type="checkbox" checked style="width:20px; height:20px;">
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:600;">Weekly Summary</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">Get weekly summary via email</div>
+          </div>
+          <input type="checkbox" checked style="width:20px; height:20px;">
+        </div>
+
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title">ACCOUNT</div>
+
+        <div style="padding:12px 0; border-bottom:1px solid var(--color-border);">
+          <div style="font-weight:600;">Change Password</div>
+          <div style="color:var(--color-text-muted); font-size:13px;">Update your password</div>
+        </div>
+
+        <div style="padding:12px 0; border-bottom:1px solid var(--color-border);">
+          <div style="font-weight:600;">Privacy</div>
+          <div style="color:var(--color-text-muted); font-size:13px;">Manage your data and privacy</div>
+        </div>
+
+        <div style="padding:12px 0; border-bottom:1px solid var(--color-border);">
+          <div style="font-weight:600;">Data Export</div>
+          <div style="color:var(--color-text-muted); font-size:13px;">Download your data</div>
+        </div>
+
+        <div style="padding:12px 0;">
+          <div style="font-weight:600; color:var(--color-accent-red);">Delete Account</div>
+          <div style="color:var(--color-text-muted); font-size:13px;">Permanently delete your account</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+      <div class="card-title">ABOUT</div>
+
+      <div style="padding:12px 0; border-bottom:1px solid var(--color-border);">
+        <div style="font-weight:600;">App Version</div>
+        <div style="color:var(--color-text-muted); font-size:13px;">1.0.0</div>
+      </div>
+
+      <div style="padding:12px 0;">
+        <div style="font-weight:600;">About Carbon Footprint Tracker</div>
+        <div style="color:var(--color-text-muted); font-size:13px;">Learn more about our mission and goal.</div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
