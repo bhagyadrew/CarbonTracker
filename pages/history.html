@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>History - Carbon Footprint Tracker</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">🌱</div>
+        <div class="sidebar-logo-text">CARBON<br>FOOTPRINT<br>TRACKER</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Dashboard</a>
+        <a href="add-data.html" class="sidebar-link">➕ Add Data</a>
+        <a href="my-footprint.html" class="sidebar-link">👣 My Footprint</a>
+        <a href="history.html" class="sidebar-link active">📊 History</a>
+        <a href="tips.html" class="sidebar-link">🌿 Tips & Actions</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+      </nav>
+    </div>
+    <div class="sidebar-footer-card">
+      Small steps today,<br>better world tomorrow. 💚
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="topbar">
+      <div>
+        <h1>History</h1>
+        <p>Track your progress over time.</p>
+      </div>
+      <div class="topbar-icons">
+        <div class="icon-btn">🔔</div>
+        <div class="icon-btn profile">👤</div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="card-grid" style="margin-bottom: 24px;">
+      <div class="stat-card">
+        <div class="stat-label">THIS MONTH</div>
+        <div class="stat-value">125 kg CO₂e</div>
+        <div class="stat-delta positive">↓ 15% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">LAST MONTH</div>
+        <div class="stat-value">147 kg CO₂e</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">3 MONTH AVG</div>
+        <div class="stat-value">138 kg CO₂e</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">TOTAL REDUCTION</div>
+        <div class="stat-value">↓ 12%</div>
+        <div class="stat-delta positive">vs your baseline</div>
+      </div>
+    </div>
+
+    <!-- EMISSION HISTORY CHART -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+        <div class="card-title" style="margin-bottom:0;">YOUR EMISSION HISTORY</div>
+        <select id="rangeSelect" style="padding:6px 10px; border-radius:6px; border:1px solid var(--color-border);">
+          <option>Last 6 Months</option>
+          <option>Last 3 Months</option>
+          <option>This Year</option>
+        </select>
+      </div>
+      <canvas id="historyChart" height="220"></canvas>
+    </div>
+
+    <!-- HISTORY BREAKDOWN -->
+    <div class="card">
+      <div class="card-title">HISTORY BREAKDOWN</div>
+      <div class="card-grid">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="icon-circle blue">🚗</div>
+          <div>
+            <div style="font-weight:600;">Transportation</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">540 kg CO₂e</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="icon-circle orange">⚡</div>
+          <div>
+            <div style="font-weight:600;">Electricity</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">310 kg CO₂e</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="icon-circle green">🔥</div>
+          <div>
+            <div style="font-weight:600;">Fuel / LPG</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">210 kg CO₂e</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="icon-circle purple">🗑️</div>
+          <div>
+            <div style="font-weight:600;">Waste</div>
+            <div style="color:var(--color-text-muted); font-size:13px;">125 kg CO₂e</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../js/data.js"></script>s
+<script src="../js/history.js"></script>
+</body>
+</html>

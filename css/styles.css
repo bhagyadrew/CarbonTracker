@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 /* ==========================================================================
    Carbon Footprint Tracker — Shared Styles
    Use this file across all pages (Dashboard, History, Tips, Profile, etc.)
@@ -5,7 +7,7 @@
 
 :root {
   /* Colors */
-  --color-primary: #2e7d32;      /* main green */
+  --color-primary: #2e7d32;
   --color-primary-dark: #1b5e20;
   --color-primary-light: #e8f5e9;
   --color-accent-orange: #f9a825;
@@ -29,7 +31,7 @@
 
   /* Layout */
   --sidebar-width: 240px;
-  --radius-card: 12px;
+  --radius-card: 16px;
   --radius-btn: 8px;
 
   /* Font */
@@ -181,14 +183,13 @@ body {
   align-items: center;
   justify-content: center;
   background-color: var(--color-card-bg);
-  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
   cursor: pointer;
 }
 
 .icon-btn.profile {
   background-color: var(--color-primary);
   color: #fff;
-  border: none;
 }
 
 /* ==========================================================================
@@ -197,7 +198,8 @@ body {
 
 .card {
   background-color: var(--color-card-bg);
-  border: 1px solid var(--color-border);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   border-radius: var(--radius-card);
   padding: var(--space-lg);
   margin-bottom: var(--space-lg);
@@ -218,11 +220,11 @@ body {
   gap: var(--space-md);
 }
 
-/* Stat card (used in History: "This Month", "Last Month", etc.) */
 .stat-card {
   background-color: var(--color-card-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border-radius: 12px;
   padding: var(--space-md);
 }
 
@@ -245,6 +247,25 @@ body {
 
 .stat-delta.positive { color: var(--color-primary); }
 .stat-delta.negative { color: var(--color-accent-red); }
+
+/* ==========================================================================
+   Icon Circles (used in History Breakdown, Add Data, etc.)
+   ========================================================================== */
+
+.icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.icon-circle.blue   { background-color: #e3f2fd; }
+.icon-circle.orange { background-color: #fff8e1; }
+.icon-circle.green  { background-color: #e8f5e9; }
+.icon-circle.purple { background-color: #f3e5f5; }
 
 /* ==========================================================================
    Buttons
@@ -284,7 +305,7 @@ body {
 }
 
 /* ==========================================================================
-   Tags / Badges (Impact labels: High / Medium / Low)
+   Tags / Badges
    ========================================================================== */
 
 .tag {
@@ -307,40 +328,4 @@ body {
 
 .tag-low {
   background-color: #ffebee;
-  color: var(--color-accent-red);
-}
-
-/* ==========================================================================
-   Bottom Mobile Nav (optional, mirrors sidebar on small screens)
-   ========================================================================== */
-
-.bottom-nav {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .sidebar { display: none; }
-  .bottom-nav {
-    display: flex;
-    justify-content: space-around;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: var(--color-card-bg);
-    border-top: 1px solid var(--color-border);
-    padding: var(--space-sm) 0;
-  }
-  .bottom-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 11px;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    gap: 2px;
-  }
-  .bottom-nav a.active {
-    color: var(--color-primary);
-  }
-}
+  color: var(--color-accent-red
