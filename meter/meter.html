@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Your Carbon Footprint Meter</title>
+
+    <link rel="stylesheet" href="meter.css">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            CarbonFootprint
+        </div>
+
+        <a href="../index.html">
+            Home
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <div class="meter-container" id="meterContainer">
+
+            <h1>Your Carbon Footprint</h1>
+            <p class="subtitle">Based on your quiz answers</p>
+
+            <!-- ================= GAUGE ================= -->
+
+            <div class="gauge-wrap">
+
+                <svg viewBox="0 0 200 120" class="gauge-svg">
+
+                    <path class="band band-green"
+                          d="M20,100 A80,80 0 0,1 60,30.72" />
+
+                    <path class="band band-yellow"
+                          d="M60,30.72 A80,80 0 0,1 140,30.72" />
+
+                    <path class="band band-red"
+                          d="M140,30.72 A80,80 0 0,1 180,100" />
+
+                    <line id="needle"
+                          x1="100" y1="100"
+                          x2="100" y2="32"
+                          class="needle" />
+
+                    <circle cx="100" cy="100" r="7" class="needle-hub" />
+
+                </svg>
+
+                <div class="gauge-labels">
+                    <span>Low</span>
+                    <span>Moderate</span>
+                    <span>High</span>
+                </div>
+
+            </div>
+
+            <div class="value-block">
+                <h2 id="totalValue">0 kg CO₂e/year</h2>
+                <p id="tonnesValue">0 tonnes CO₂e/year</p>
+                <span id="statusBadge" class="status-badge">Loading...</span>
+            </div>
+
+
+            <!-- ================= BREAKDOWN ================= -->
+
+            <div class="breakdown">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚗</div>
+                    <p>Transportation</p>
+                    <h3 id="transportValue">0 kg</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✈️</div>
+                    <p>Flights</p>
+                    <h3 id="flightsValue">0 kg</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🍽️</div>
+                    <p>Food</p>
+                    <h3 id="foodValue">0 kg</h3>
+                </div>
+
+            </div>
+
+            <a href="../quiz/quiz.html" class="retake-btn">
+                Take Quiz Again
+            </a>
+        <br><br>suggested solns here based on values if needed(like suggestions to improve)
+        </div>
+
+
+        <!-- Shown only if no quiz data is found -->
+
+        <div class="no-data" id="noData" style="display:none;">
+
+            <h1>No results found</h1>
+
+            <p>
+                Please take the quiz first to see your carbon
+                footprint meter.
+            </p>
+
+            <a href="../quiz/quiz.html" class="retake-btn">
+                Go to Quiz
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <script src="meter.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/quiz-bridge.js"></script>
+</body>
+
+</html>
