@@ -1,19 +1,24 @@
 // history.js — draws the "Your Emission History" chart using real saved data
+// Depends on requireAuth() (auth-guard.js), getAllEntries() (data.js), renderUserBadge() (topbar.js)
 
 document.addEventListener("DOMContentLoaded", () => {
-  const canvas = document.getElementById("historyChart");
-  if (!canvas) return;
+  requireAuth(async (user) => {
+    renderUserBadge(user);
 
-  const entries = getAllEntries(); // from data.js
+    const canvas = document.getElementById("historyChart");
+    if (!canvas) return;
 
-  const { labels, values } = groupEntriesByMonth(entries);
+    const entries = await getAllEntries(user.uid);
 
-  drawLineChart(canvas, labels, values);
+    const { labels, values } = groupEntriesByMonth(entries);
 
-  window.addEventListener("resize", () => drawLineChart(canvas, labels, values));
+    drawLineChart(canvas, labels, values);
 
-  updateStatCards(entries);
-  updateBreakdown(entries);
+    window.addEventListener("resize", () => drawLineChart(canvas, labels, values));
+
+    updateStatCards(entries);
+    updateBreakdown(entries);
+  });
 });
 
 // Groups entries by month and sums total CO2 per month
@@ -47,7 +52,7 @@ function groupEntriesByMonth(entries) {
 
 // Updates the 4 stat cards (This Month, Last Month, 3 Month Avg, Total Reduction)
 function updateStatCards(entries) {
-  const { labels, values } = groupEntriesByMonth(entries);
+  const { values } = groupEntriesByMonth(entries);
 
   const thisMonth = values[values.length - 1] || 0;
   const lastMonth = values[values.length - 2] || 0;
@@ -81,8 +86,6 @@ function updateBreakdown(entries) {
     totals.food += entry.food?.co2 || 0;
   });
 
-  const breakdownItems = document.querySelectorAll(".card-grid > div > div:last-child div:last-child");
-  // Fallback: match by known order (Transportation, Electricity, Fuel, Waste)
   const values = [totals.transportation, totals.electricity, totals.fuel, totals.waste];
   const valueEls = document.querySelectorAll(".icon-circle + div div:last-child");
 
@@ -93,7 +96,7 @@ function updateBreakdown(entries) {
   });
 }
 
-// --- Chart drawing (unchanged from before) ---
+// --- Chart drawing (unchanged) ---
 function drawLineChart(canvas, labels, values) {
   const ctx = canvas.getContext("2d");
 

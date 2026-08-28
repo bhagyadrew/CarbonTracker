@@ -1,28 +1,119 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<title>Dashboard - Carbon Footprint Tracker</title>
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/theme.js"></script>
 </head>
 <body>
-  <div class="app-layout">
-    <aside class="sidebar">
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
       <div class="sidebar-logo">
         <div class="sidebar-logo-icon">🌱</div>
         <div class="sidebar-logo-text">CARBON<br>FOOTPRINT<br>TRACKER</div>
       </div>
       <nav class="sidebar-nav">
-        <a href="#" class="sidebar-link active">🏠 Dashboard</a>
-        <a href="#" class="sidebar-link">📊 History</a>
-        <a href="#" class="sidebar-link">🌿 Tips & Actions</a>
+        <a href="index.html" class="sidebar-link active">🏠 Dashboard</a>
+        <a href="pages/add-data.html" class="sidebar-link">➕ Add Data</a>
+        <a href="../quiz/quiz.html" class="sidebar-link">📝 Take Quiz</a>
+        <a href="pages/my-footprint.html" class="sidebar-link">👣 My Footprint</a>
+        <a href="pages/history.html" class="sidebar-link">📊 History</a>
+        <a href="pages/tips.html" class="sidebar-link">🌿 Tips & Actions</a>
+        <a href="pages/profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="pages/settings.html" class="sidebar-link">⚙️ Settings</a>
+        <a href="#" onclick="logout(); return false;" class="sidebar-link">🚪 Logout</a>
       </nav>
-      <div class="sidebar-footer-card">Small steps today, better planet tomorrow. 💚</div>
-    </aside>
-    <main class="main-content">
-      <div class="card">
-        <div class="card-title">Test Card</div>
-        <p>If this looks right, styles.css is working.</p>
+    </div>
+    <div class="sidebar-footer-card">
+      Small steps today,<br>better world tomorrow. 💚
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="topbar">
+      <div>
+        <h1>Welcome, User!</h1>
+        <p>Track. Reduce. Make a Difference.</p>
       </div>
-    </main>
-  </div>
+      <div class="topbar-icons">
+        <div class="icon-btn">🔔</div>
+        <div class="icon-btn profile">👤</div>
+      </div>
+    </div>
+
+    <!-- FOOTPRINT SUMMARY -->
+    <div class="card">
+      <div class="card-title">YOUR CARBON FOOTPRINT</div>
+      <div class="card-grid" style="grid-template-columns: 1fr 1fr 1fr; align-items:center;">
+        <div>
+          <div id="footprintValue" style="font-size:36px; font-weight:700; color:var(--color-primary);">0</div>
+          <div style="color:var(--color-text-muted);">kg CO₂e</div>
+          <div style="color:var(--color-text-muted); font-size:13px;">This Month</div>
+        </div>
+        <div style="text-align:center;">
+          <canvas id="gaugeCanvas" width="200" height="120"></canvas>
+          <div id="gaugeLabel" style="font-weight:700; margin-top:8px;">Low</div>
+          <div style="color:var(--color-text-muted); font-size:13px;">Keep going! You're doing great.</div>
+        </div>
+        <div>
+          <div style="color:var(--color-text-muted); font-size:13px;">Compared to Last Month</div>
+          <div id="comparePct" style="font-size:24px; font-weight:700; color:var(--color-primary);">↓ 0%</div>
+          <div style="color:var(--color-text-muted); font-size:13px;">Keep it up!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK ADD -->
+    <div class="card">
+      <div class="card-title">ADD YOUR DAILY DATA</div>
+      <p style="color:var(--color-text-muted); margin-bottom:16px;">Log today's activity to see your footprint update.</p>
+      <a href="pages/add-data.html" class="btn btn-primary">📊 Go to Add Data</a>
+    </div>
+
+    <!-- BREAKDOWN + TIPS -->
+    <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title">EMISSION BREAKDOWN</div>
+        <canvas id="breakdownChart" width="260" height="200"></canvas>
+        <div id="breakdownTotal" style="text-align:center; font-weight:700; color:var(--color-primary); margin-top:12px;">Total: 0 kg CO₂e</div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title">TIPS TO REDUCE YOUR FOOTPRINT</div>
+        <div style="display:flex; gap:10px; margin-bottom:14px;">
+          <span>🚌</span>
+          <div style="font-size:13px;">Use public transport, carpool or cycle for short distances.</div>
+        </div>
+        <div style="display:flex; gap:10px; margin-bottom:14px;">
+          <span>💡</span>
+          <div style="font-size:13px;">Switch off lights and appliances when not in use.</div>
+        </div>
+        <div style="display:flex; gap:10px; margin-bottom:14px;">
+          <span>♻️</span>
+          <div style="font-size:13px;">Reduce waste and recycle more.</div>
+        </div>
+        <a href="pages/tips.html" class="btn btn-outline btn-block">VIEW ALL TIPS</a>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>

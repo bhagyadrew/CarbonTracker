@@ -328,4 +328,44 @@ body {
 
 .tag-low {
   background-color: #ffebee;
-  color: var(--color-accent-red
+  color: var(--color-accent-red);
+}
+
+/* ==========================================================================
+   Settings — clickable rows
+   ========================================================================== */
+
+.settings-item {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-radius: 8px;
+}
+
+.settings-item:hover {
+  background-color: var(--color-primary-light);
+}
+
+/* ==========================================================================
+   Dark Mode
+   ========================================================================== */
+
+body.dark-mode {
+  --color-text: #f3f4f6;
+  --color-text-muted: #9ca3af;
+  --color-border: #374151;
+  --color-bg: #121712;
+  --color-card-bg: #1c211c;
+  --color-sidebar-bg: #161a16;
+}
+
+body.dark-mode .settings-item:hover {
+  background-color: #202920;
+}
+
+body.dark-mode select,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"] {
+  background-color: #1c211c;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}

@@ -1,37 +1,44 @@
-// add-data.js — collects form inputs, calculates CO2, saves via saveEntry()
+// data.js — Firestore data layer, scoped per logged-in user.
+// Depends on `db` (Firestore instance) from js/firebase-config.js.
+// Structure: users/{uid}  (profile fields: name, email, location, memberSince, monthlyGoal)
+//            users/{uid}/entries/{entryId}  (one doc per logged entry)
 
-document.getElementById("calculateBtn").addEventListener("click", () => {
+function entriesRef(uid) {
+  return db.collection("users").doc(uid).collection("entries");
+}
 
-  const distance = parseFloat(document.getElementById("distance").value) || 0;
-  const mode = document.getElementById("mode").value;
-  const electricityUsage = parseFloat(document.getElementById("electricity").value) || 0;
-  const fuelUsage = parseFloat(document.getElementById("fuel").value) || 0;
-  const wasteAmount = parseFloat(document.getElementById("waste").value) || 0;
-  const recycled = document.getElementById("recycled").value === "yes";
+function userDocRef(uid) {
+  return db.collection("users").doc(uid);
+}
 
-  // Simple emission factors (kg CO2 per unit) — adjust later if needed
-  const modeFactors = { car: 0.17, bus: 0.05, bike: 0, walk: 0 };
-  const transportCo2 = distance * (modeFactors[mode] ?? 0.17);
+// Returns a Promise resolving to an array of entries for this user.
+async function getAllEntries(uid) {
+  const snap = await entriesRef(uid).get();
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+}
 
-  const electricityCo2 = electricityUsage * 0.475; // kg CO2 per kWh (approx grid average)
-  const fuelCo2 = fuelUsage * 2.98; // kg CO2 per kg LPG (approx)
-  const wasteCo2 = wasteAmount * (recycled ? 0.1 : 0.5); // less impact if recycled
+// Saves one new entry for this user. Returns a Promise.
+async function saveEntry(uid, entry) {
+  return entriesRef(uid).add(entry);
+}
 
-  const entry = {
-    date: new Date().toISOString().split("T")[0],
-    transportation: { distance, mode, co2: transportCo2 },
-    electricity: { usage: electricityUsage, co2: electricityCo2 },
-    fuel: { usage: fuelUsage, co2: fuelCo2 },
-    waste: { amount: wasteAmount, recycled, co2: wasteCo2 }
-  };
+// Returns a Promise resolving to the user's profile fields (name, email,
+// location, memberSince, monthlyGoal). Returns {} if nothing saved yet.
+async function getUserProfile(uid) {
+  const doc = await userDocRef(uid).get();
+  return doc.exists ? doc.data() : {};
+}
 
-  saveEntry(entry);
+// Merges the given fields into the user's profile doc. Returns a Promise.
+async function saveUserProfile(uid, fields) {
+  return userDocRef(uid).set(fields, { merge: true });
+}
 
-  document.getElementById("successMsg").style.display = "block";
-
-  // Reset form
-  document.getElementById("distance").value = "";
-  document.getElementById("electricity").value = "";
-  document.getElementById("fuel").value = "";
-  document.getElementById("waste").value = "";
-});
+// Deletes every entry plus the profile doc for this user. Returns a Promise.
+async function deleteAllUserData(uid) {
+  const snap = await entriesRef(uid).get();
+  const batch = db.batch();
+  snap.docs.forEach(doc => batch.delete(doc.ref));
+  batch.delete(userDocRef(uid));
+  return batch.commit();
+}

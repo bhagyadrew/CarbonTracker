@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Add Data - Carbon Footprint Tracker</title>
 <link rel="stylesheet" href="../css/styles.css">
+<script src="../js/theme.js"></script>
 </head>
 <body>
 
@@ -19,6 +20,7 @@
       <nav class="sidebar-nav">
         <a href="../index.html" class="sidebar-link">🏠 Dashboard</a>
         <a href="add-data.html" class="sidebar-link active">➕ Add Data</a>
+        <a href="../quiz/quiz.html" class="sidebar-link">📝 Take Quiz</a>
         <a href="my-footprint.html" class="sidebar-link">👣 My Footprint</a>
         <a href="history.html" class="sidebar-link">📊 History</a>
         <a href="tips.html" class="sidebar-link">🌿 Tips & Actions</a>
@@ -88,6 +90,13 @@
           </select>
         </div>
 
+        <div>
+          <div class="icon-circle red" style="margin-bottom:10px;">🍽️</div>
+          <div style="font-weight:600; margin-bottom:10px;">Food</div>
+          <label style="font-size:13px; color:var(--color-text-muted);">Estimated Emissions (kg CO₂e)</label>
+          <input type="number" id="food" placeholder="0" style="width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid var(--color-border);">
+        </div>
+
       </div>
 
       <button id="calculateBtn" class="btn btn-primary btn-block" style="margin-top:24px;">
@@ -102,6 +111,12 @@
   </main>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script src="../js/auth-guard.js"></script>
+<script src="../js/topbar.js"></script>
 <script src="../js/data.js"></script>
 <script src="../js/add-data.js"></script>
 </body>

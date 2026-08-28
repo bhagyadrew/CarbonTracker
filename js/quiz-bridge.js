@@ -1,8 +1,13 @@
-// quiz-bridge.js — converts quiz results into a dashboard entry
+// quiz-bridge.js — converts quiz results into a Firestore entry for the logged-in user.
+// Runs on the quiz's meter.html result page. Depends on `auth`/`db` (firebase-config.js)
+// and saveEntry() (data.js) all being loaded first.
 
-const bridgeRawResults = sessionStorage.getItem("carbonResults");
+auth.onAuthStateChanged(async (user) => {
+  if (!user) return; // not logged in — nothing to save, quiz result just stays on-screen
 
-if (bridgeRawResults) {
+  const bridgeRawResults = sessionStorage.getItem("carbonResults");
+  if (!bridgeRawResults) return;
+
   const bridgeResults = JSON.parse(bridgeRawResults);
 
   const bridgeMonthlyTransport = (bridgeResults.transport + bridgeResults.flights) / 12;
@@ -17,8 +22,11 @@ if (bridgeRawResults) {
     food: { co2: bridgeMonthlyFood }
   };
 
-  saveEntry(bridgeEntry);
-
-  // Clear so it doesn't get saved twice if the page reloads
-  sessionStorage.removeItem("carbonResults");
-}
+  try {
+    await saveEntry(user.uid, bridgeEntry);
+    // Clear so it doesn't get saved twice if the page reloads
+    sessionStorage.removeItem("carbonResults");
+  } catch (err) {
+    console.error("Couldn't save quiz results:", err);
+  }
+});
