@@ -96,7 +96,6 @@ carbon-tracker/
     └── quiz.html
 ```
 
-*(Adjust to match your actual folder layout.)*
 
 ---
 
