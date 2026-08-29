@@ -1,5 +1,6 @@
 // my-footprint.js — populates the My Footprint page using saved entries from data.js
 // Depends on getAllEntries() being defined in js/data.js (same as history.js relies on it).
+// Depends on requireAuth() being defined in js/auth-guard.js.
 
 const CATEGORY_META = {
   transportation: { label: "Transportation", icon: "🚗", color: "blue" },
@@ -12,38 +13,41 @@ const CATEGORY_META = {
 const GOAL_STORAGE_KEY = "cft_monthly_goal";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const entries = typeof getAllEntries === "function" ? getAllEntries() : [];
+  requireAuth(async (user) => {
+    const entries = typeof getAllEntries === "function" ? await getAllEntries(user.uid) : [];
 
-  const byMonth = groupByMonth(entries);
-  const months = Object.keys(byMonth).sort();
-  const currentMonthKey = months[months.length - 1];
-  const lastMonthKey = months[months.length - 2];
+    const byMonth = groupByMonth(entries);
+    const months = Object.keys(byMonth).sort();
+    const currentMonthKey = months[months.length - 1];
+    const lastMonthKey = months[months.length - 2];
 
-  const currentTotals = currentMonthKey ? byMonth[currentMonthKey] : emptyTotals();
-  const lastTotals = lastMonthKey ? byMonth[lastMonthKey] : emptyTotals();
+    const currentTotals = currentMonthKey ? byMonth[currentMonthKey] : emptyTotals();
+    const lastTotals = lastMonthKey ? byMonth[lastMonthKey] : emptyTotals();
 
-  const currentTotal = sumTotals(currentTotals);
-  const lastTotal = sumTotals(lastTotals);
+    const currentTotal = sumTotals(currentTotals);
+    const lastTotal = sumTotals(lastTotals);
 
-  const last3Keys = months.slice(-3);
-  const avg3 = last3Keys.length
-    ? Math.round(last3Keys.reduce((sum, k) => sum + sumTotals(byMonth[k]), 0) / last3Keys.length)
-    : 0;
+    const last3Keys = months.slice(-3);
+    const avg3 = last3Keys.length
+      ? Math.round(last3Keys.reduce((sum, k) => sum + sumTotals(byMonth[k]), 0) / last3Keys.length)
+      : 0;
 
-  renderStatCards(currentTotal, lastTotal, currentTotals, currentMonthKey);
-  renderGoal(currentTotal);
-  renderBreakdown(currentTotals, currentTotal);
-  renderComparison(currentTotal, lastTotal, avg3);
+    renderStatCards(currentTotal, lastTotal, currentTotals, currentMonthKey);
+    renderGoal(currentTotal);
+    renderBreakdown(currentTotals, currentTotal);
+    renderComparison(currentTotal, lastTotal, avg3);
 
-  document.getElementById("saveGoalBtn").addEventListener("click", () => {
-    const input = document.getElementById("goalInput");
-    const val = parseFloat(input.value);
-    if (!isNaN(val) && val > 0) {
-      localStorage.setItem(GOAL_STORAGE_KEY, val);
-      renderGoal(currentTotal);
-    }
+    document.getElementById("saveGoalBtn").addEventListener("click", () => {
+      const input = document.getElementById("goalInput");
+      const val = parseFloat(input.value);
+      if (!isNaN(val) && val > 0) {
+        localStorage.setItem(GOAL_STORAGE_KEY, val);
+        renderGoal(currentTotal);
+      }
+    });
   });
 });
+
 function emptyTotals() {
   return { transportation: 0, electricity: 0, fuel: 0, waste: 0, food: 0 };
 }
