@@ -1,6 +1,9 @@
 // Maximum value the gauge scale represents (kg CO2e/year).
-// Based on the highest possible score from the quiz answers.
-const MAX_VALUE = 10000;
+// Based on the highest possible score from the quiz answers:
+// transport (~3094) + flights (3000) + food (~3938) +
+// electricity (2150) + cooking (750) + shopping (900) ≈ 13832,
+// rounded up for a little headroom.
+const MAX_VALUE = 14000;
 
 const meterContainer = document.getElementById("meterContainer");
 const noData = document.getElementById("noData");
@@ -14,6 +17,9 @@ const statusBadgeEl = document.getElementById("statusBadge");
 const transportValueEl = document.getElementById("transportValue");
 const flightsValueEl = document.getElementById("flightsValue");
 const foodValueEl = document.getElementById("foodValue");
+const electricityValueEl = document.getElementById("electricityValue");
+const cookingValueEl = document.getElementById("cookingValue");
+const shoppingValueEl = document.getElementById("shoppingValue");
 
 
 // Read the results saved by the quiz page
@@ -69,6 +75,15 @@ function renderMeter(results) {
 
     foodValueEl.textContent =
         `${(results.food || 0).toFixed(1)} kg`;
+
+    electricityValueEl.textContent =
+        `${(results.electricity || 0).toFixed(1)} kg`;
+
+    cookingValueEl.textContent =
+        `${(results.cooking || 0).toFixed(1)} kg`;
+
+    shoppingValueEl.textContent =
+        `${(results.shopping || 0).toFixed(1)} kg`;
 
     // Status badge based on which third of the gauge we're in
     let statusText = "Low Impact";

@@ -7,6 +7,18 @@ const optionsContainer = document.getElementById("options");
 const nextButton = document.getElementById("nextBtn");
 const progressText = document.getElementById("progress");
 const resultContainer = document.getElementById("result");
+const categoryStepsEl = document.getElementById("categorySteps");
+
+// Display info for each question category.
+// Used to break the quiz into short, labelled sections
+// so it doesn't feel like one long list of questions.
+const CATEGORY_META = {
+    transport:   { label: "Transport",       icon: "🚗" },
+    electricity: { label: "Electricity",     icon: "⚡" },
+    cooking:     { label: "Cooking & Fuel",  icon: "🔥" },
+    shopping:    { label: "Shopping",        icon: "🛍️" },
+    food:        { label: "Food",            icon: "🍽️" }
+};
 
 
 // Load questions from JSON
@@ -29,8 +41,21 @@ function showQuestion() {
 
     questionText.textContent = q.question;
 
+    // Show progress *within the current section* (e.g. "Electricity —
+    // Question 1 of 2") rather than just a flat overall count, so each
+    // category reads as its own short mini-quiz.
+    const meta = CATEGORY_META[q.category] || { label: q.category, icon: "" };
+
+    const indicesInCategory = questions
+        .map((question, index) => (question.category === q.category ? index : -1))
+        .filter(index => index !== -1);
+
+    const posInCategory = indicesInCategory.indexOf(currentQuestion) + 1;
+
     progressText.textContent =
-        `Question ${currentQuestion + 1} of ${questions.length}`;
+        `${meta.icon} ${meta.label} — Question ${posInCategory} of ${indicesInCategory.length}`;
+
+    renderCategorySteps(q.category);
 
     optionsContainer.innerHTML = "";
 
@@ -47,6 +72,51 @@ function showQuestion() {
     });
 
     nextButton.disabled = true;
+}
+
+
+// Render the row of category chips at the top of the quiz, marking
+// which sections are done, which is active, and which are upcoming.
+function renderCategorySteps(currentCategory) {
+
+    if (!categoryStepsEl) return;
+
+    // Unique categories, in the order they first appear in questions.json
+    const order = [];
+    questions.forEach(q => {
+        if (!order.includes(q.category)) {
+            order.push(q.category);
+        }
+    });
+
+    categoryStepsEl.innerHTML = "";
+
+    order.forEach(cat => {
+
+        const meta = CATEGORY_META[cat] || { label: cat, icon: "•" };
+
+        const catIndices = questions
+            .map((q, i) => (q.category === cat ? i : -1))
+            .filter(i => i !== -1);
+
+        const lastIndexOfCategory = Math.max(...catIndices);
+
+        let status = "upcoming";
+
+        if (cat === currentCategory) {
+            status = "active";
+        } else if (lastIndexOfCategory < currentQuestion) {
+            status = "done";
+        }
+
+        const chip = document.createElement("div");
+        chip.className = `category-step ${status}`;
+        chip.innerHTML =
+            `<span class="cat-icon">${meta.icon}</span>` +
+            `<span class="cat-label">${meta.label}</span>`;
+
+        categoryStepsEl.appendChild(chip);
+    });
 }
 
 
@@ -131,6 +201,38 @@ function calculateFootprint() {
 
 
     // -----------------------
+    // ELECTRICITY
+    // -----------------------
+    // idle_energy and hvac_usage options already store a direct
+    // kg CO2e/year figure (no further multiplication needed).
+
+    const idleEnergy =
+        answers["idle_energy"] || 0;
+
+    const hvacUsage =
+        answers["hvac_usage"] || 0;
+
+    const electricityFootprint =
+        idleEnergy + hvacUsage;
+
+
+    // -----------------------
+    // COOKING & FUEL
+    // -----------------------
+
+    const cookingFootprint =
+        answers["cooking_method"] || 0;
+
+
+    // -----------------------
+    // SHOPPING
+    // -----------------------
+
+    const shoppingFootprint =
+        answers["shopping_habits"] || 0;
+
+
+    // -----------------------
     // FOOD
     // -----------------------
 
@@ -175,13 +277,19 @@ function calculateFootprint() {
     const total =
         transportFootprint +
         flightFootprint +
-        foodFootprint;
+        foodFootprint +
+        electricityFootprint +
+        cookingFootprint +
+        shoppingFootprint;
 
 
     displayResult(
         transportFootprint,
         flightFootprint,
         foodFootprint,
+        electricityFootprint,
+        cookingFootprint,
+        shoppingFootprint,
         total
     );
 }
@@ -192,6 +300,9 @@ function displayResult(
     transport,
     flights,
     food,
+    electricity,
+    cooking,
+    shopping,
     total
 ) {
 
@@ -200,6 +311,9 @@ function displayResult(
         transport: transport,
         flights: flights,
         food: food,
+        electricity: electricity,
+        cooking: cooking,
+        shopping: shopping,
         total: total,
         tonnes: total / 1000
     };
