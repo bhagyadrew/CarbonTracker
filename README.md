@@ -43,7 +43,7 @@ A web app that helps you log daily activities — transport, electricity, fuel, 
 
 1. **Clone the repo**
    ```bash
-   git clone https://github.com/YOUR-USERNAME/carbon-tracker.git
+   git clone https://github.com/bhagyadrew/carbon-tracker.git
    cd carbon-tracker
    ```
 
