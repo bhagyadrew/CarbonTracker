@@ -44,7 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-
 function emptyTotals() {
   return { transportation: 0, electricity: 0, fuel: 0, waste: 0, food: 0 };
 }
