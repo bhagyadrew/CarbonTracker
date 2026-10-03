@@ -2,8 +2,8 @@
 
 A web app that helps you log daily activities — transport, electricity, fuel, waste, and food — and see your estimated CO₂e impact over time. Built to make sustainability tracking simple, visual, and actionable.
 
-**Live demo:** [carbon-tracker-lac.vercel.app](https://carbon-tracker-lac.vercel.app)
-
+**Live demo:** 
+https://esse-meia.vercel.app/
 ---
 
 ## ✨ Features
